@@ -1,0 +1,17 @@
+# Netlify local state
+.netlify/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment & secrets
+.env
+.env.*
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+*.log
+.vscode/

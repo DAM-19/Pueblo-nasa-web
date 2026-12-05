@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pueblo Nasa de Colombia | Nasa Kiwe: Territorio, Cultura y Memoria</title>
+  
+  <!-- Meta tags informativos y SEO -->
+  <meta name="description" content="Sitio web interactivo sobre el Pueblo Nasa de Colombia (Nasa Kiwe). Explora su cosmovisión, idioma Nasa Yuwe, historia, símbolos del chumbe, videoteca cultural y mapa interactivo con Google Maps de sitios sagrados y resguardos.">
+  <meta name="keywords" content="Pueblo Nasa, Paeces, Cauca, Tierradentro, Nasa Yuwe, Resguardos Indígenas, Juan Tama, Manuel Quintín Lame, Guardia Indígena, CRIC, Colombia, Google Maps">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Tipografías Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS para Mapas Interactivos -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Borde decorativo tradicional con el patrón del Chumbe Nasa -->
+  <div class="chumbe-border"></div>
+
+  <!-- Barra de Navegación -->
+  <header class="site-nav">
+    <div class="container nav-container">
+      <a href="#inicio" class="brand-link">
+        <div class="brand-icon">
+          <!-- Pictograma de montaña y sol -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          NASA KIWE
+          <small>Pueblo Nasa de Colombia</small>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#cosmovision">Cosmovisión 🌿</a></li>
+          <li><a href="#mapa">Territorio y Mapa 🗺️</a></li>
+          <li><a href="#videoteca">Videoteca 🎬</a></li>
+          <li><a href="#galeria">Galería 📸</a></li>
+          <li><a href="#idioma">Nasa Yuwe 🗣️</a></li>
+          <li><a href="#chumbe">El Chumbe 🧶</a></li>
+          <li><a href="#guardia">Guardia Indígena 🛡️</a></li>
+          <li><a href="#historia">Historia 📜</a></li>
+          <li><a href="#quiz">Desafío 🏆</a></li>
+          <li><button onclick="openSiteEditor()" class="nav-cta" style="border:none; cursor:pointer;">Editor de Sitios ✨</button></li>
+        </ul>
+      </nav>
+
+      <button class="mobile-toggle" aria-label="Abrir Menú">☰</button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-pattern"></div>
+      <div class="container text-center">
+        <div class="hero-badge">
+          <span>🌿</span> Hijos del Agua, el Trueno y la Tierra
+        </div>
+        <h1 class="hero-title">
+          La Dignidad y Memoria Ancestral del <span>Pueblo Nasa</span>
+        </h1>
+        <p class="hero-subtitle">
+          Pueblo originario del Cauca que defiende la vida, la Madre Tierra y su autonomía ancestral.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#mapa" class="btn-primary">
+            <span>🗺️</span> Explorar Mapa Interactivo
+          </a>
+          <button onclick="openSiteEditor()" class="btn-secondary" style="cursor:pointer;">
+            <span>✨</span> Taller y Creador de Sitios
+          </button>
+          <a href="#videoteca" class="btn-secondary">
+            <span>🎬</span> Ver Videos y Documentales
+          </a>
+        </div>
+
+        <!-- Gran Showcase Fotográfico de la Comunidad al Comienzo -->
+        <div class="hero-community-banner">
+          <div class="hero-community-img-wrap">
+            <img class="hero-community-img" src="assets/images/portada-guardia.jpg" alt="Pueblo Nasa y Guardia Indígena con Bastones de Mando" onerror="handleImageError(this)">
+            <div class="hero-community-img-overlay">
+              <span class="hero-community-img-tag">Comunidad Ancestral del Cauca</span>
+              <h2 class="hero-community-img-title">Pueblo Nasa: Resistencia, Dignidad y Memoria</h2>
+            </div>
+          </div>
+          <div class="hero-community-text">
+            <h3>Gente del Agua, el Trueno y la Autonomía</h3>
+            <p>
+              Comunidad originaria de la Cordillera Central en Tierradentro que cuida la Madre Tierra y el autogobierno pacífico.
+            </p>
+            <div class="hero-community-pills">
+              <span class="hero-community-pill">🌿 Territorio Ancestral Nasa Kiwe</span>
+              <span class="hero-community-pill">🚩 Kiwe Thegnas (Bastón de Chonta)</span>
+              <span class="hero-community-pill">🗣️ Idioma Propio: Nasa Yuwe</span>
+              <span class="hero-community-pill">🌽 Soberanía Alimentaria del Tul</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ribbon de Cifras Representativas -->
+        <div class="stats-ribbon">
+          <div class="stat-item">
+            <div class="stat-icon">👥</div>
+            <div class="stat-content">
+              <strong>+240.000</strong>
+              <span>Comuneros en Colombia</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">🏔️</div>
+            <div class="stat-content">
+              <strong>Tierradentro</strong>
+              <span>Cuna Arqueológica y Vital</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">📜</div>
+            <div class="stat-content">
+              <strong>+100</strong>
+              <span>Resguardos Ancestrales</span>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">🗣️</div>
+            <div class="stat-content">
+              <strong>Nasa Yuwe</strong>
+              <span>Lengua Materna Viva</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cosmovisión y Espiritualidad -->
+    <section id="cosmovision" class="section-padding">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Fundamento Filosófico</span>
+          <h2 class="section-title">Cosmovisión y Sentido de la Vida</h2>
+          <p class="section-lead">
+            Equilibrio sagrado, respeto a la Madre Tierra y armonía colectiva entre todos los seres.
+          </p>
+        </div>
+
+        <div class="cosmo-grid">
+          <div class="cosmo-card">
+            <div class="cosmo-card-img-wrap">
+              <img class="cosmo-card-img" src="assets/images/territorio-laguna.jpg" alt="Territorio Ancestral Nasa Kiwe - Laguna Sagrada y Cordillera" loading="lazy" onerror="handleImageError(this)">
+              <span class="cosmo-card-badge">Uma Kiwe</span>
+            </div>
+            <div class="cosmo-card-body">
+              <h3>Uma Kiwe (La Madre Tierra)</h3>
+              <p>
+                La tierra no nos pertenece a nosotros; nosotros pertenecemos a la Madre Tierra.
+              </p>
+              <div class="cosmo-card-thought">
+                "La tierra no se vende, se ama y se defiende."
+              </div>
+            </div>
+          </div>
+
+          <div class="cosmo-card">
+            <div class="cosmo-card-img-wrap">
+              <img class="cosmo-card-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Alto%20El%20Aguacate,%20parque%20Arqueol%C3%B3gico%20Tierradentro%20-%20panoramio.jpg?width=800" alt="Espíritus del Territorio en Tierradentro" loading="lazy" onerror="handleImageError(this)">
+              <span class="cosmo-card-badge">Tay y A'kiwe</span>
+            </div>
+            <div class="cosmo-card-body">
+              <h3>Tay y A'kiwe (Fuerzas Espirituales)</h3>
+              <p>
+                Hijos del trueno, el agua del páramo y los espíritus que protegen la cordillera.
+              </p>
+              <div class="cosmo-card-thought">
+                "Hijos del agua de páramo y del relámpago de la montaña."
+              </div>
+            </div>
+          </div>
+
+          <div class="cosmo-card">
+            <div class="cosmo-card-img-wrap">
+              <img class="cosmo-card-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ritual%20sagrado%20del%20Saakhelu%20(realizado%20por%20el%20pueblo%20ind%C3%ADgena%20nasa)%20en%20el%20resguardo%20de%20Jambal%C3%B3%20(Cauca%20-%20Colombia).jpg?width=800" alt="The'wala - Sabios Armonizadores en Saakhelu" loading="lazy" onerror="handleImageError(this)">
+              <span class="cosmo-card-badge">The'wala Yuwe</span>
+            </div>
+            <div class="cosmo-card-body">
+              <h3>The'wala (Sabios Espirituales)</h3>
+              <p>
+                Médicos tradicionales que armonizan el territorio y curan con plantas medicinales.
+              </p>
+              <div class="cosmo-card-thought">
+                "Sanadores del territorio que escuchan el pulso de la naturaleza."
+              </div>
+            </div>
+          </div>
+
+          <div class="cosmo-card">
+            <div class="cosmo-card-img-wrap">
+              <img class="cosmo-card-img" src="assets/images/comunidad-asamblea.jpg" alt="Comunidad Nasa reunida en asamblea comunitaria" loading="lazy" onerror="handleImageError(this)">
+              <span class="cosmo-card-badge">Wêtwêt Fxizenxi</span>
+            </div>
+            <div class="cosmo-card-body">
+              <h3>Wêtwêt Fxizenxi (El Buen Vivir)</h3>
+              <p>
+                Vivir con tranquilidad, trabajo colectivo en minga y reciprocidad comunitaria.
+              </p>
+              <div class="cosmo-card-thought">
+                "Vivir en armonía y alegría con el prójimo y la Madre Tierra."
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN MAPA INTERACTIVO -->
+    <section id="mapa" class="section-padding map-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Cartografía Ancestral Viva con Google Maps</span>
+          <h2 class="section-title">Mapa Interactivo del Territorio Nasa (Nasa Kiwe)</h2>
+          <p class="section-lead">
+            Explora con fotografías reales y vistas satelitales los sitios sagrados y resguardos del Cauca.
+          </p>
+        </div>
+
+        <!-- Controles del Mapa: Separación Clara entre Tipos de Sitios y Herramientas -->
+        <div class="map-controls-container">
+          <!-- Módulo 1: Tipos de Sitios (Filtro por Categoría) -->
+          <div class="map-control-panel site-types-panel">
+            <div class="control-panel-heading">
+              <span class="control-panel-title">🏷️ Tipos de Sitios en el Territorio:</span>
+              <span class="control-panel-hint">Filtra por categoría de lugar</span>
+            </div>
+            <div class="map-filter-chips">
+              <button class="chip-btn active" data-category="all">
+                <span>🌐</span> Todos los Sitios
+              </button>
+              <button class="chip-btn" data-category="sagrado">
+                <span>⛰️</span> Sitios Sagrados
+              </button>
+              <button class="chip-btn" data-category="resguardo">
+                <span>🌿</span> Resguardos Ancestrales
+              </button>
+              <button class="chip-btn" data-category="historico">
+                <span>🏛️</span> Memoria Histórica
+              </button>
+              <button class="chip-btn" data-category="comunidad">
+                <span>👥</span> Vida Comunitaria
+              </button>
+              <button class="chip-btn" data-category="usuario">
+                <span>⭐</span> Sitios Agregados
+              </button>
+            </div>
+          </div>
+
+          <!-- Módulo 2: Herramientas del Mapa -->
+          <div class="map-control-panel tools-panel">
+            <div class="control-panel-heading">
+              <span class="control-panel-title">🛠️ Herramientas del Mapa:</span>
+              <span class="control-panel-hint">Navegación, capas y creación</span>
+            </div>
+            <div class="map-tools-row">
+              <div class="map-actions-group">
+                <button id="btn-reset-map-view" class="tool-btn" title="Centrar todo el Territorio Nasa">
+                  <span>🎯</span> Centrar Mapa
+                </button>
+                <button id="btn-toggle-add-mode" class="tool-btn" title="Hacer clic en el mapa para marcar punto">
+                  <span>📍</span> Marcar en Mapa
+                </button>
+                <button onclick="openSiteEditor()" class="tool-btn btn-highlight" title="Abrir Taller Territorial y Creador de Sitios">
+                  <span>✨</span> Agregar Nuevo Sitio
+                </button>
+              </div>
+
+              <!-- Selector Directo de Capas de Google Maps -->
+              <div class="map-layers-switch">
+                <span class="layers-label">Capa:</span>
+                <button class="layer-pill-btn active" data-layer="sat" onclick="switchBaseLayer('sat')" title="Google Maps Satélite con Vías">🛰️ Satélite</button>
+                <button class="layer-pill-btn" data-layer="terrain" onclick="switchBaseLayer('terrain')" title="Google Maps Relieve Andino">⛰️ Relieve</button>
+                <button class="layer-pill-btn" data-layer="streets" onclick="switchBaseLayer('streets')" title="Google Maps Callejero">🗺️ Calles</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diseño en Split: Mapa a la izquierda + Panel de Sitios Visual a la derecha -->
+        <div class="map-layout">
+          <div class="map-wrapper">
+            <!-- Aviso flotante cuando se activa el modo agregar sitio -->
+            <div id="map-add-notice" class="map-banner-notice" style="display: none;">
+              <span>📍</span> 
+              <span>Haz clic en cualquier punto del mapa para fijar las coordenadas del nuevo sitio</span>
+              <button onclick="exitAddMode()" style="color:#ffcaca; margin-left: 8px; font-weight: 800; font-size: 1rem;">✕</button>
+            </div>
+
+            <!-- Contenedor del Mapa Leaflet + Google Maps -->
+            <div id="nasa-map"></div>
+          </div>
+
+          <!-- Sidebar interactivo de sitios con miniaturas fotográficas -->
+          <aside class="map-sidebar">
+            <div class="sidebar-header">
+              <div class="sidebar-title">
+                <span>Sitios en el Territorio</span>
+                <span id="sites-count-badge" class="sites-count-badge">Cargando...</span>
+              </div>
+              <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="search-sites-input" class="search-input" placeholder="Buscar por nombre, municipio o palabra clave...">
+              </div>
+            </div>
+
+            <div id="sites-list-container" class="sites-list-container">
+              <!-- Render dinámico desde JavaScript con miniaturas -->
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN VIDEOTECA Y MEMORIA AUDIOVISUAL -->
+    <section id="videoteca" class="videoteca-section">
+      <div class="container">
+        <div class="section-head text-center">
+          <span class="section-tag" style="color: #2dd4bf;">Voces, Cantos y Memoria Viva</span>
+          <h2 class="section-title">Videoteca Cultural del Pueblo Nasa</h2>
+          <p class="section-lead">
+            Registros documentales, cantos ancestrales y memoria viva del Cauca.
+          </p>
+        </div>
+
+        <div class="videoteca-stage">
+          <!-- Reproductor Principal -->
+          <div class="video-player-main-col">
+            <div class="video-top-toolbar">
+              <span class="video-indicator-badge">🎬 Transmisión Documental</span>
+              <a id="videoteca-direct-yt-btn" href="https://www.youtube.com/watch?v=uwR6VgQ1mOE" target="_blank" rel="noopener noreferrer" class="btn-yt-direct">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                Ver en YouTube Oficial ↗
+              </a>
+            </div>
+            <div class="video-responsive-wrap">
+              <!-- Tarjeta de Cobertura para Reproducción Local sin Error 153 -->
+              <div id="videoteca-cover-preview" class="videoteca-cover-preview" style="display:none;"></div>
+
+              <iframe id="videoteca-main-iframe" 
+                      src="https://www.youtube.com/embed/uwR6VgQ1mOE?rel=0" 
+                      title="Reproductor de Video Cultural Nasa" 
+                      referrerpolicy="strict-origin-when-cross-origin"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                      allowfullscreen>
+              </iframe>
+            </div>
+            <div class="video-local-notice">
+              💡 <strong>Acceso Directo:</strong> Puedes ver los documentales en YouTube Oficial o iniciar el servidor con <code>python server.py</code> para visualización en <code>http://localhost:8000</code>.
+            </div>
+            <div class="video-player-info" style="margin-top: 1rem;">
+              <h3 id="videoteca-main-title">Himno de la Guardia Indígena: Guardia Fuerza</h3>
+              <div id="videoteca-main-meta" class="video-player-meta">
+                <span>🏛️ Parranderos del Cauca 4+3 y Artistas Invitados</span>
+                <span>⏱️ Duración: 4:45</span>
+              </div>
+              <p id="videoteca-main-desc">
+                Canto emblemático de unidad, resistencia pacífica y defensa territorial del Cauca.
+              </p>
+            </div>
+          </div>
+
+          <!-- Lista de Reproducción Interactiva -->
+          <div class="videoteca-playlist-col" id="videoteca-playlist">
+            <!-- Render dinámico desde sites.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN POSTALES Y GALERÍA VISUAL DE NASA KIWE -->
+    <section id="galeria" class="section-padding gallery-section">
+      <div class="container">
+        <div class="section-head text-center">
+          <span class="section-tag">Fotografía Territorial</span>
+          <h2 class="section-title">Postales Visuales de Nasa Kiwe</h2>
+          <p class="section-lead">
+            Recorrido fotográfico por los paisajes andinos, hipogeos de Tierradentro y asambleas del Cauca.
+          </p>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid-container">
+          <!-- Render dinámico desde JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Aprende Nasa Yuwe (Idioma propio) -->
+    <section id="idioma" class="section-padding glossary-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Lengua Originaria</span>
+          <h2 class="section-title">Nasa Yuwe: El Idioma de la Gente</h2>
+          <p class="section-lead">
+            Lengua materna ancestral que conecta la palabra de los mayores con la naturaleza.
+          </p>
+        </div>
+
+        <div id="glossary-grid" class="glossary-grid">
+          <!-- Render dinámico desde sites.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Simbología del Chumbe (Tejido de la Vida) -->
+    <section id="chumbe" class="section-padding">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Arte Textil y Memoria</span>
+          <h2 class="section-title">El Chumbe: Libro Vivo de la Memoria Nasa</h2>
+          <p class="section-lead">
+            Faja tradicional tejida en telar que guarda la memoria y la historia oral Nasa.
+          </p>
+        </div>
+
+        <div class="chumbe-interactive-wrapper">
+          <div id="chumbe-tabs" class="chumbe-selector-tabs">
+            <!-- Tabs dinámicos -->
+          </div>
+
+          <div id="chumbe-display" class="chumbe-display-card">
+            <!-- Contenido dinámico -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guardia Indígena (Kiwe Thegnas) -->
+    <section id="guardia" class="section-padding">
+      <div class="container">
+        <div class="guardia-banner">
+          <div class="guardia-content">
+            <span class="hero-badge" style="background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.3);">
+              Defensa de la Vida y la Paz
+            </span>
+            <h2 class="guardia-title">Kiwe Thegnas: La Guardia Indígena</h2>
+            <p class="guardia-quote">
+              "¡Guardia, guardia! ¡Fuerza, fuerza! Por mi tierra, por mi raza, por mi gente... ¡Hasta cuando, hasta siempre!"
+            </p>
+            <p style="font-size: 1.05rem; line-height: 1.7; color: #e5e7eb;">
+              Cuerpo civil comunitario desarmado que protege el territorio con el Bastón de Chonta.
+            </p>
+
+            <div class="guardia-points">
+              <div class="guardia-point-card">
+                <strong>El Bastón de Chonta</strong>
+                <span>Símbolo de paz y autoridad moral; quien lo porta obedece a la asamblea.</span>
+              </div>
+              <div class="guardia-point-card">
+                <strong>Cintas Verde y Roja</strong>
+                <span>El verde representa la Madre Tierra; el rojo, la dignidad y resistencia.</span>
+              </div>
+              <div class="guardia-point-card">
+                <strong>La Minga Colectiva</strong>
+                <span>Movilización comunitaria pacífica en defensa de la vida y el territorio.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Memoria y Línea de Tiempo -->
+    <section id="historia" class="section-padding" style="background: var(--color-bg-subtle);">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Cinco Siglos de Resistencia</span>
+          <h2 class="section-title">Hitos Históricos del Pueblo Nasa</h2>
+          <p class="section-lead">
+            Hitos de resistencia pacífica, defensa del territorio y autonomía en Colombia.
+          </p>
+        </div>
+
+        <div id="timeline-container" class="timeline-container">
+          <!-- Render dinámico desde sites.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Desafío de Saberes Nasa (Quiz Interactivo) -->
+    <section id="quiz" class="section-padding">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Pon a prueba tu conocimiento</span>
+          <h2 class="section-title">Desafío de Saberes del Pueblo Nasa</h2>
+          <p class="section-lead">
+            Pon a prueba lo aprendido sobre el pueblo Nasa, su territorio y su cosmovisión.
+          </p>
+        </div>
+
+        <div id="quiz-box" class="quiz-box">
+          <!-- Render interactivo de preguntas -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE DETALLE COMPLETO DEL SITIO (FOTO + VIDEO + GMAPS) -->
+  <div id="site-detail-modal" class="modal-overlay">
+    <div class="modal-card">
+      <button class="modal-close-btn" onclick="closeSiteDetailModal()" aria-label="Cerrar modal">✕</button>
+      <div id="site-detail-content">
+        <!-- Contenido inyectado dinámicamente -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL / TALLER DE CARTOGRAFÍA & GESTOR DE BORRADORES -->
+  <div id="add-site-modal" class="modal-overlay">
+    <div class="modal-card editor-modal-card">
+      <button class="modal-close-btn" onclick="closeAddSiteModal()" aria-label="Cerrar modal">✕</button>
+      
+      <!-- Barra Superior de Pestañas del Editor -->
+      <div class="editor-nav-tabs">
+        <button id="tab-btn-designer" class="editor-nav-tab active">
+          ✏️ Diseñador / Nuevo Sitio
+        </button>
+        <button id="tab-btn-drafts" class="editor-nav-tab">
+          📁 Mis Borradores y Sitios Creados
+        </button>
+      </div>
+
+      <!-- VISTA 1: FORMULARIO Y LIVE PREVIEW -->
+      <div id="editor-view-designer" class="editor-split-body">
+        <!-- Columna de Formulario -->
+        <div>
+          <form id="add-site-form" onsubmit="event.preventDefault(); saveSiteFromEditor();">
+            
+            <!-- Selector de Estado: Borrador vs Publicar -->
+            <div style="background: var(--color-bg-subtle); padding: 0.8rem 1rem; border-radius: var(--radius-sm); border: 1px solid var(--color-border); margin-bottom: 1.2rem; display: flex; align-items: center; justify-content: space-between;">
+              <span style="font-size: 0.88rem; font-weight: 700; color: var(--color-primary-dark);">Estado del Registro:</span>
+              <div style="display:flex; gap: 1rem;">
+                <label style="font-size: 0.85rem; font-weight: 700; display:flex; align-items:center; gap: 0.35rem; cursor: pointer; color: #92400e;">
+                  <input type="radio" name="site-publish-status" id="status-draft" value="draft">
+                  📝 Guardar como Borrador
+                </label>
+                <label style="font-size: 0.85rem; font-weight: 700; display:flex; align-items:center; gap: 0.35rem; cursor: pointer; color: #166534;">
+                  <input type="radio" name="site-publish-status" id="status-published" value="published" checked>
+                  🚀 Publicar en el Mapa
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="form-site-name">Nombre del Sitio *</label>
+              <input type="text" id="form-site-name" class="form-control" placeholder="Ej: Laguna Sagrada de Moras o Resguardo La Vega" required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="form-site-nasaname">Nombre en Nasa Yuwe (Opcional)</label>
+                <input type="text" id="form-site-nasaname" class="form-control" placeholder="Ej: Yu'kwe Kiwe">
+              </div>
+
+              <div class="form-group">
+                <label for="form-site-category">Categoría Ancestral *</label>
+                <select id="form-site-category" class="form-control">
+                  <option value="sagrado">⛰️ Sitio Sagrado / Laguna / Cerro</option>
+                  <option value="resguardo">🌿 Resguardo y Cabildo</option>
+                  <option value="historico">🏛️ Patrimonio y Memoria Histórica</option>
+                  <option value="comunidad">👥 Vida Comunitaria / Escuela / Tul</option>
+                  <option value="usuario">📍 Otro Sitio de Interés</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Presets de Ubicación Geográfica Rápida -->
+            <div class="form-group">
+              <label>Ubicación Rápida en el Cauca / Tierradentro:</label>
+              <div class="preset-pills-wrap" id="location-presets-container">
+                <!-- Píldoras generadas desde JavaScript -->
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="form-site-lat">Latitud *</label>
+                <input type="number" step="any" id="form-site-lat" class="form-control" required value="2.5833">
+              </div>
+              <div class="form-group">
+                <label for="form-site-lng">Longitud *</label>
+                <input type="number" step="any" id="form-site-lng" class="form-control" required value="-76.0333">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="form-site-municipality">Municipio / Región *</label>
+              <input type="text" id="form-site-municipality" class="form-control" placeholder="Ej: Inzá, Toribío, Silvia, Caldono, Páez..." required value="Inzá (Tierradentro)">
+            </div>
+
+            <!-- Selector Visual de Imágenes Predefinidas -->
+            <div class="form-group">
+              <label>Selecciona una Fotografía Recomendada o ingresa tu enlace:</label>
+              <div class="preset-images-grid" id="preset-images-container">
+                <!-- Miniaturas generadas desde JavaScript -->
+              </div>
+              <input type="url" id="form-site-image" class="form-control" placeholder="O pega la URL de una imagen (https://...)">
+            </div>
+
+            <!-- Video de YouTube Opcional -->
+            <div class="form-group">
+              <label for="form-site-videourl">Video de YouTube (Enlace o ID opcional):</label>
+              <input type="text" id="form-site-videourl" class="form-control" placeholder="Ej: https://www.youtube.com/watch?v=uwR6VgQ1mOE">
+              <small style="color: var(--color-text-muted); font-size: 0.78rem;">Pega cualquier enlace de YouTube para que el sitio incluya reproductor de video.</small>
+            </div>
+
+            <div class="form-group">
+              <label for="form-site-summary">Resumen Breve (Para tarjeta) *</label>
+              <input type="text" id="form-site-summary" class="form-control" placeholder="Frase sintética sobre el significado del sitio..." required>
+            </div>
+
+            <div class="form-group">
+              <label for="form-site-description">Descripción Detallada e Historia *</label>
+              <textarea id="form-site-description" rows="3" class="form-control" placeholder="Describe los hechos históricos, la vida comunitaria o el entorno ambiental..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="form-site-cultural">Importancia Espiritual y Cosmovisión</label>
+              <textarea id="form-site-cultural" rows="2" class="form-control" placeholder="¿Qué representa para los The'wala, el agua o la armonía territorial?"></textarea>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 0.8rem; margin-top: 1.5rem;">
+              <button type="button" onclick="closeAddSiteModal()" class="btn-secondary">Cancelar</button>
+              <button type="button" onclick="saveSiteFromEditor(true)" class="btn-secondary" style="color: #92400e; font-weight:700;">
+                💾 Guardar Borrador
+              </button>
+              <button type="submit" class="btn-primary">
+                🚀 Publicar en el Mapa
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Columna de Previsualización en Vivo (Live Preview) -->
+        <div>
+          <div class="live-preview-box">
+            <h4 style="font-size: 0.95rem; text-transform: uppercase; color: var(--color-primary-dark); margin-bottom: 0.8rem; display: flex; align-items: center; justify-content: space-between;">
+              <span>👁️ Previsualización en Vivo</span>
+              <span id="preview-status-indicator" class="preview-badge-status preview-status-published">🚀 Publicado</span>
+            </h4>
+
+            <p style="font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 0.8rem;">
+              Así se verá la tarjeta y ficha interactiva de tu sitio:
+            </p>
+
+            <div class="preview-card-mockup">
+              <img id="preview-card-img" class="preview-card-img" src="assets/images/territorio-laguna.jpg" alt="Vista Previa de Sitio" onerror="handleImageError(this)">
+              <div class="preview-card-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                  <span id="preview-category-badge" class="site-card-badge badge-sagrado">Sitio Sagrado</span>
+                  <span id="preview-video-pill" style="display:none; background:#e63946; color:#fff; font-size:0.65rem; font-weight:800; padding:1px 5px; border-radius:4px;">▶ Video</span>
+                </div>
+                <h4 id="preview-card-title" style="font-size: 1.05rem; color: var(--color-primary-dark); margin-bottom: 2px;">Nombre del Sitio</h4>
+                <small id="preview-card-nasa" style="color: var(--color-accent-warm); font-style: italic; display:block; margin-bottom: 6px;">Nombre en Nasa Yuwe</small>
+                <p id="preview-card-summary" style="font-size: 0.82rem; color: #555; line-height: 1.4; margin-bottom: 8px;">Resumen del sitio...</p>
+                <div style="display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--color-text-muted);">
+                  <span id="preview-card-muni">📍 Municipio</span>
+                  <span style="color: #4285F4; font-weight: 700;">Google Maps ➔</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="font-size: 0.8rem; color: #64748b; line-height: 1.5; background: #fff; padding: 0.8rem; border-radius: var(--radius-sm); border: 1px solid var(--color-border);">
+              💡 <strong>Tip de la comunidad:</strong> Si guardas como <em>Borrador</em>, el sitio se guardará en tu navegador pero no aparecerá en el mapa público hasta que decidas publicarlo.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VISTA 2: GESTOR DE BORRADORES Y SITIOS CREADOS -->
+      <div id="editor-view-drafts" class="drafts-manager-view" style="display: none;">
+        <div class="drafts-toolbar">
+          <div>
+            <h3 style="font-size: 1.25rem; color: var(--color-primary-dark);">Mis Registros Territoriales</h3>
+            <p style="font-size: 0.88rem; color: var(--color-text-muted); margin: 0;">
+              Administra tus borradores privados y los sitios que has publicado en el mapa interactivo.
+            </p>
+          </div>
+          <div style="display:flex; gap: 0.6rem;">
+            <button onclick="exportSitesGeoJSON()" class="btn-secondary" style="font-size: 0.84rem; padding: 0.5rem 0.9rem;" title="Descargar como GeoJSON">
+              📥 Exportar GeoJSON
+            </button>
+            <button onclick="switchEditorNavTab('designer')" class="btn-primary" style="font-size: 0.84rem; padding: 0.5rem 1rem;">
+              ➕ Crear Nuevo Sitio
+            </button>
+          </div>
+        </div>
+
+        <div id="drafts-list-container">
+          <!-- Render dinámico desde JavaScript -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Pie de página -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Pueblo Indígena Nasa de Colombia</h3>
+          <p style="font-size: 0.9rem; line-height: 1.6; color: #9ca3af; margin-bottom: 1rem;">
+            Página educativa y de difusión cultural dedicada a la memoria viva de los pueblos originarios 
+            del Cauca, Tierradentro y Colombia. Desarrollado con profundo respeto hacia las autoridades 
+            ancestrales, los sabios The'wala y las comunidades de base.
+          </p>
+          <div style="font-size: 0.85rem; color: #d1fae5;">
+            "La tierra no es para explotarla, es para cuidarla como madre y vivir en dignidad."
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Secciones</h4>
+          <ul class="footer-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#cosmovision">Cosmovisión Ancestral</a></li>
+            <li><a href="#mapa">Mapa Interactivo con Google Maps</a></li>
+            <li><a href="#videoteca">Videoteca y Documentales</a></li>
+            <li><a href="#galeria">Galería Visual</a></li>
+            <li><a href="#idioma">Glosario Nasa Yuwe</a></li>
+            <li><a href="#chumbe">Simbología del Chumbe</a></li>
+            <li><a href="#guardia">Guardia Indígena</a></li>
+            <li><a href="#historia">Cronología Histórica</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Organizaciones</h4>
+          <ul class="footer-links">
+            <li><a href="https://www.cric-colombia.org" target="_blank" rel="noopener noreferrer">CRIC (Consejo Regional Indígena del Cauca)</a></li>
+            <li><a href="https://nasaacin.org" target="_blank" rel="noopener noreferrer">ACIN (Cxhab Wala Kiwe)</a></li>
+            <li><a href="https://www.onic.org.co" target="_blank" rel="noopener noreferrer">ONIC (Org. Nacional Indígena de Colombia)</a></li>
+            <li><a href="https://parquesnacionales.gov.co" target="_blank" rel="noopener noreferrer">PNN Nevado del Huila</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Pueblo Nasa de Colombia (Nasa Kiwe). Proyecto de Divulgación Cultural y Territorial Interactivo con Google Maps.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts: Leaflet JS y Lógica de la Aplicación -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="data/sites.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
